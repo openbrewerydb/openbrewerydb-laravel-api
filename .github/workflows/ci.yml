@@ -19,7 +19,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
 
       - name: Install Dependencies
         run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
@@ -45,7 +45,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           coverage: xdebug
 
       - name: Create SQLite Database
@@ -69,8 +69,7 @@ jobs:
           MEILISEARCH_KEY: masterKey
 
   build-image:
-    # needs: [lint-app, test-app]
-    needs: [lint-app]
+    needs: [lint-app, test-app]
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout

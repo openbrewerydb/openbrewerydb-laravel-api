@@ -1,7 +1,7 @@
 ########################
 # Base Image
 ########################
-FROM serversideup/php:8.4-fpm-nginx-alpine-v4.5.3@sha256:925259fd12545f17d9bae68dd51ca9d5d8c997efd2ea6a66830ca4a11e6afdf5 AS base
+FROM serversideup/php:8.5-fpm-nginx-alpine-v5.2.2@sha256:5d1114b8da10f997258bc656cc0b8d454548904c3997ad124f5ab3be11959212 AS base
 
 LABEL org.opencontainers.image.title="Open Brewery DB API" \
       org.opencontainers.image.description="Laravel implementation of the Open Brewery DB API" \
@@ -40,7 +40,8 @@ WORKDIR /var/www/html
 # Install the composer dependencies in their own layer so they are cached between code changes
 COPY composer.json composer.lock /var/www/html/
 
-RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --no-autoloader --no-cache
+RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --no-autoloader --no-cache \
+    && composer check-platform-reqs --no-dev
 
 # Copy the application files, owned by root so the runtime user cannot modify the code
 COPY . /var/www/html

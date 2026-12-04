@@ -9,7 +9,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.5",
         "http-interop/http-factory-guzzle": "^1.2.1",
         "knuckleswtf/scribe": "^5.11",
         "laravel/framework": "^13.45.0",
@@ -74,7 +74,7 @@
     "config": {
         "optimize-autoloader": true,
         "platform": {
-            "php": "8.4"
+            "php": "8.5"
         },
         "preferred-install": "dist",
         "sort-packages": true,
