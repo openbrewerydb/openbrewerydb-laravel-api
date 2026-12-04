@@ -27,16 +27,16 @@ if [[ -f .env || -f database/database.sqlite ]]; then
     existing_install=true
 fi
 
-# Install Composer dependencies
-docker run --rm \
-    -u "$(id -u):$(id -g)" \
-    -v "$PROJECT_DIRECTORY:/var/www/html" \
-    -w /var/www/html \
-    laravelsail/php84-composer:latest \
-    composer install --ignore-platform-reqs --no-interaction --prefer-dist
+# Match Sail's user and group defaults before vendor/bin/sail is available.
+export WWWUSER="${WWWUSER:-$(id -u)}"
+export WWWGROUP="${WWWGROUP:-$(id -g)}"
 
-# Build and start the development environment
-./vendor/bin/sail up -d --build
+# Build the Sail image and install Composer dependencies with its PHP runtime.
+docker compose run --build --rm --no-deps -T laravel.test \
+    composer install --no-interaction --prefer-dist
+
+# Start the development environment
+./vendor/bin/sail up -d
 
 # Protect existing local data from an unattended migrate:fresh
 if [[ "$existing_install" == true ]]; then
