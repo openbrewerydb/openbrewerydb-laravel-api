@@ -1,7 +1,7 @@
 ########################
 # Base Image
 ########################
-FROM serversideup/php:8.5-fpm-nginx-alpine-v5.2.2@sha256:5d1114b8da10f997258bc656cc0b8d454548904c3997ad124f5ab3be11959212 AS base
+FROM serversideup/php:8.6-fpm-nginx-alpine-v5.2.2@sha256:15c063e9969b79eb50c27dfc57fb6f2ce7c61a19548a771f9b2bd588cfb802d7 AS base
 
 LABEL org.opencontainers.image.title="Open Brewery DB API" \
       org.opencontainers.image.description="Laravel implementation of the Open Brewery DB API" \
