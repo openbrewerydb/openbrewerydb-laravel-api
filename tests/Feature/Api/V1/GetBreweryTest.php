@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\BreweryType;
+use App\Models\Brewery;
 use Illuminate\Support\Facades\Cache;
 
 beforeEach(function () {
@@ -85,6 +86,24 @@ test('returns all brewery fields', function () {
             'state',
             'street',
         ]);
+});
+
+test('returns a null postal code for a brewery without one', function () {
+    $brewery = Brewery::factory()->withoutPostalCode()->create();
+
+    $response = $this->getJson("/v1/breweries/{$brewery->id}");
+
+    $response->assertOk()
+        ->assertJsonPath('postal_code', null);
+});
+
+test('returns postal codes with leading zeroes as strings', function () {
+    $brewery = createBrewery(['postal_code' => '01234']);
+
+    $response = $this->getJson("/v1/breweries/{$brewery->id}");
+
+    $response->assertOk()
+        ->assertJsonPath('postal_code', '01234');
 });
 
 test('invalid brewery id format returns 404', function () {
