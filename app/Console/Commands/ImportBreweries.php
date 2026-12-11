@@ -16,9 +16,10 @@ class ImportBreweries extends Command
     public const string SOURCE_URL = 'https://raw.githubusercontent.com/openbrewerydb/openbrewerydb/refs/heads/master/breweries.json';
 
     /**
-     * The number of breweries inserted per query.
+     * The number of breweries inserted per query. Each row binds 14 parameters,
+     * so this must stay below SQLite's 32,766 bound parameter limit (2,340 rows).
      */
-    protected const int CHUNK_SIZE = 100;
+    protected const int CHUNK_SIZE = 1000;
 
     /**
      * The name and signature of the console command.
