@@ -2,6 +2,7 @@
 
 use App\Mcp\Servers\OpenBreweryDbServer;
 use App\Mcp\Tools\GetBreweryTool;
+use App\Models\Brewery;
 use Illuminate\Support\Str;
 use Illuminate\Testing\Fluent\AssertableJson;
 
@@ -21,6 +22,18 @@ test('gets a brewery by UUID', function () {
             ->has('brewery.address_1')
             ->has('brewery.state')
             ->has('brewery.street')
+            ->etc());
+});
+
+test('returns a null postal code for a brewery without one', function () {
+    $brewery = Brewery::factory()->withoutPostalCode()->create();
+
+    OpenBreweryDbServer::tool(GetBreweryTool::class, [
+        'id' => $brewery->id,
+    ])->assertOk()
+        ->assertStructuredContent(fn (AssertableJson $json) => $json
+            ->where('brewery.id', $brewery->id)
+            ->where('brewery.postal_code', null)
             ->etc());
 });
 

@@ -86,6 +86,16 @@ class BreweryFactory extends Factory
     }
 
     /**
+     * Set the brewery as located in a country without postal codes.
+     */
+    public function withoutPostalCode(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'postal_code' => null,
+        ]);
+    }
+
+    /**
      * Set a specific type for the brewery.
      */
     public function ofType(BreweryType $type): static

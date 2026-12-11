@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Api\V1\GetBreweries;
 
+use App\Models\Brewery;
 use Illuminate\Support\Facades\Cache;
 
 beforeEach(function () {
@@ -43,6 +44,15 @@ test('returns proper brewery JSON structure', function () {
                 'street',
             ],
         ]);
+});
+
+test('returns a null postal code for a brewery without one', function () {
+    Brewery::factory()->withoutPostalCode()->create();
+
+    $response = $this->getJson('/v1/breweries');
+
+    $response->assertOk()
+        ->assertJsonPath('0.postal_code', null);
 });
 
 test('returns cache control headers', function () {
